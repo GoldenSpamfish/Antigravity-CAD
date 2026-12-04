@@ -1,0 +1,46 @@
+name: Unit & CLI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pure-python-checks:
+    name: Pure-Python Imports, CLIs & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Antigravity-CAD
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package & pytest
+        run: |
+          pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Verify all CLI entrypoints (--help)
+        run: |
+          for mod in \
+            antigravity_cad.sketch_audit \
+            antigravity_cad.dfm_lint \
+            antigravity_cad.mate_check \
+            antigravity_cad.adapt_check \
+            antigravity_cad.fea_check \
+            antigravity_cad.assembly_planner \
+            antigravity_cad.verify_design \
+            antigravity_cad.collab \
+            antigravity_cad.history; do
+            echo "Checking $mod --help"
+            python -m "$mod" --help > /dev/null
+          done
+
+      - name: Run pure-Python unit tests (collab & history)
+        run: |
+          pytest -v tests/test_collab.py tests/test_history.py
