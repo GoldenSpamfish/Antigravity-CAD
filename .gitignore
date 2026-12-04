@@ -1,0 +1,26 @@
+# Python caches, build artifacts & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+**/.venv/
+build/
+dist/
+.pytest_cache/
+
+# Local env & secrets
+.env
+**/.env
+
+# SolidCraft transient lock, backup & local history files
+*.sc.lock
+.~*.lock
+*.sc.bak
+.sc_backups/
+**/.sc_backups/
+.sc_history/
+**/.sc_history/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

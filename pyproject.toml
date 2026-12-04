@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "antigravity-cad"
+version = "0.1.0"
+description = "Project-agnostic AI CAD engineering, verification, FEA, DFM, sketch-hygiene, and autonomous assembly-planning toolkit for SolidCraft."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "trimesh>=4.0",
+    "matplotlib>=3.7",
+    "pillow>=10.0",
+]
+
+[project.scripts]
+agcad-collab = "antigravity_cad.collab:main"
+agcad-history = "antigravity_cad.history:main"
+agcad-dfm = "antigravity_cad.dfm_lint:main"
+agcad-fea = "antigravity_cad.fea_check:main"
+agcad-plan = "antigravity_cad.assembly_planner:main"
+agcad-verify = "antigravity_cad.verify_design:main"
+agcad-sketch-audit = "antigravity_cad.sketch_audit:main"
+
+[tool.setuptools.packages.find]
+include = ["antigravity_cad*"]
